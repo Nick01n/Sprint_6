@@ -65,12 +65,8 @@ class MainScooterPage(BaseScooterPage):
 
     @allure.step("Проверяем URL страницы Dzen")
     def check_url_page_yandex(self):
-        expected_result = Web_URLS.URL_PAGE_DZEN
-        try:
-            WebDriverWait(self.driver, 10).until(EC.url_contains(expected_result))
-            actual_url = self.check_url()
-            return expected_result in actual_url
-        except:
-            return False
+         # FIX: убран прямой WebDriverWait, используем метод Base
+        current = self.wait_url_contains(Web_URLS.URL_PAGE_DZEN)
+        return Web_URLS.URL_PAGE_DZEN in current
     
     

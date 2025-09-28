@@ -8,7 +8,7 @@ from selenium.webdriver.common.keys import Keys
 class PageScootersOrder(BaseScooterPage):
 
     def __init__(self, driver):
-        self.driver = driver
+        super().__init__(driver)   # FIX: теперь вызываем super, не сохраняем driver вручную
 
     # --- Кнопки "Заказать" ---
     @allure.step("Кликаем по кнопке 'Заказать' в шапке")
@@ -28,7 +28,7 @@ class PageScootersOrder(BaseScooterPage):
     def set_order(self, user):
         self.send_keys_input(Order_page.INPUT_NAME, user['name'])
         self.send_keys_input(Order_page.INPUT_SURNAME, user['surname'])
-        self.send_keys_input(Order_page.INPUT_ADRESS, user['address'])
+        self.send_keys_input(Order_page.INPUT_ADDRESS, user['address'])
 
         # Выбор станции метро
         self.click_on_element(Order_page.INPUT_METRO)

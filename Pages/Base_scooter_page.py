@@ -67,3 +67,9 @@ class BaseScooterPage:
             return True
         except NoSuchElementException:
             return False
+        
+    # FIX: универсальный метод ожидания URL
+    @allure.step("Ждём пока URL будет содержать текст")
+    def wait_url_contains(self, substring, timeout=10):
+        WebDriverWait(self.driver, timeout).until(EC.url_contains(substring))
+        return self.driver.current_url
